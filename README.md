@@ -90,15 +90,6 @@ stackio/
 
 ---
 
-## Contracts & Explorer Links (Robinhood Chain `4663`)
-
-- **USDG (`USDG_ADDRESS`)**: [`0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168`](https://robinhoodchain.blockscout.com/address/0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168)
-- **Treasury (`TREASURY_ADDRESS`)**: [`0xf7674b8997D45E483400A0c725d6FF75CCaA45Ca`](https://robinhoodchain.blockscout.com/address/0xf7674b8997D45E483400A0c725d6FF75CCaA45Ca)
-- **$STACKIO Token (`TOKEN_ADDRESS`)**: Set in `wrangler.jsonc` when deployed (`https://robinhoodchain.blockscout.com/token/<token-address>`)
-- **Excluded Liquidity Pool (`TOKEN_EXCLUDE`)**: Set in `wrangler.jsonc` (`https://robinhoodchain.blockscout.com/address/<pool-address>`)
-
----
-
 ## Environment Variables (`wrangler.jsonc`)
 
 | Variable | Description |
