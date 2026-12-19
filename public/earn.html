@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hold-to-Earn — Stackio</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-page="earn">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <canvas id="dot-field" class="dot-field" aria-hidden="true"></canvas>
+  <div class="col-guides" aria-hidden="true">
+    <span class="col-guide col-guide-1"></span>
+    <span class="col-guide col-guide-3"></span>
+  </div>
+
+  <div class="announce-bar" role="region" aria-label="Announcement">
+    <span>Stackio runs at upstream cost. No markup.</span>
+    <button type="button" class="announce-close" data-announce-close aria-label="Dismiss announcement">×</button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="/">
+        <img src="/brand/mark.svg" alt="" width="32" height="32">
+        <span>STACKIO</span>
+      </a>
+      <button type="button" class="btn btn-secondary nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="/chat">Chat</a>
+        <a href="/models">Models</a>
+        <a href="/buy">Buy Hours</a>
+        <a href="/market">Market</a>
+        <a href="/hours">My Hours</a>
+        <a href="/earn" aria-current="page">Earn</a>
+        <a href="/token">Token</a>
+        <a href="/docs">Docs</a>
+        <div class="nav-actions">
+          <a class="header-social" href="https://x.com/Stackio_win" target="_blank" rel="noopener noreferrer" aria-label="Stackio on X" title="Stackio on X (@Stackio_win)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <a href="/account" class="btn btn-quiet mono" data-session-address hidden></a>
+          <button type="button" class="btn btn-primary" data-connect-open>Connect Wallet</button>
+          <button type="button" class="btn btn-secondary" data-logout hidden>Disconnect</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="inner-main stack">
+    <header class="page-head rv">
+      <p class="page-eyebrow">DAILY CREDIT POOL</p>
+      <h1>Hold-to-Earn</h1>
+      <p id="snapshot-status" class="page-desc">Loading snapshot status...</p>
+    </header>
+
+    <section class="panel stack rv">
+      <span class="panel-cap">Program parameters</span>
+      <span class="corner-brackets" aria-hidden="true">
+        <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+        <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+      </span>
+      <ul class="data-list">
+        <li class="data-row">
+          <span class="data-k">Minimum holding threshold</span>
+          <span id="earn-rule-threshold" class="data-v">loading</span>
+        </li>
+        <li class="data-row">
+          <span class="data-k">Daily revenue share</span>
+          <span id="earn-rule-rev" class="data-v">loading</span>
+        </li>
+        <li class="data-row">
+          <span class="data-k">Creator fee share</span>
+          <span id="earn-rule-fee" class="data-v">loading</span>
+        </li>
+        <li class="data-row">
+          <span class="data-k">Claimed credit expiry</span>
+          <span id="earn-rule-expiry" class="data-v">loading</span>
+        </li>
+      </ul>
+    </section>
+
+    <section class="panel stack rv">
+      <span class="panel-cap">Entitlement &amp; service availability</span>
+      <span class="corner-brackets" aria-hidden="true">
+        <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+        <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+      </span>
+      <p class="small" style="margin:0;">
+        Hold-to-Earn shares are computed once per day at 00:00 UTC from <code class="mono">LEAST(today_balance, yesterday_balance)</code> for non-contract wallets meeting the minimum token threshold, excluding the liquidity pool. Each eligible wallet is owed <code class="mono">floor(pool * eligible / total_eligible)</code> in compute credit, where the daily pool is the configured revenue share plus creator trading fee share plus any prior-day unclaimed rollover.
+      </p>
+      <p class="small muted" style="margin:0;">
+        Claims execute inside Stackio's Postgres ledger as non-withdrawable compute credit (<code class="mono">earn_lots</code> + <code class="mono">ledger</code>), not as an on-chain transaction. There is no on-chain claim contract. If the Stackio service stops, your $STACKIO ERC-20 tokens remain in your wallet on Robinhood Chain, while unclaimed shares and unspent credit balances in Postgres cannot be claimed or redeemed offline.
+      </p>
+    </section>
+
+    <div id="earn-state" hidden></div>
+
+    <section id="earn-prelaunch" class="panel stack" hidden>
+      <span class="panel-cap">Pre-launch state</span>
+      <span class="corner-brackets" aria-hidden="true">
+        <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+        <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+      </span>
+      <p style="margin:0;">
+        No $STACKIO token contract is live yet, and the daily credit pool is empty. Once the token contract is deployed and tracked from its start block, daily snapshots at 00:00 UTC will measure the lower of your last two daily wallet balances and distribute compute credit according to the configured parameters above.
+      </p>
+      <div><a class="btn btn-ghost" href="/token">View Token Specification</a></div>
+    </section>
+
+    <div id="earn-live-sections" class="stack">
+      <div id="today-summary" class="panel stack" hidden>
+        <span class="panel-cap">Latest snapshot</span>
+        <span class="corner-brackets" aria-hidden="true">
+          <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+          <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+        </span>
+        <ul class="data-list">
+          <li class="data-row">
+            <span class="data-k">Snapshot day</span>
+            <span id="today-day" class="data-v"></span>
+          </li>
+          <li class="data-row">
+            <span class="data-k">Block</span>
+            <a id="today-block" target="_blank" rel="noopener noreferrer" class="data-v"></a>
+          </li>
+          <li class="data-row">
+            <span class="data-k">Pool total</span>
+            <span id="today-pool" class="data-v"></span>
+          </li>
+          <li class="data-row">
+            <span class="data-k">Revenue share</span>
+            <span id="today-revenue" class="data-v"></span>
+          </li>
+          <li class="data-row">
+            <span class="data-k">Fee share</span>
+            <span id="today-fees" class="data-v"></span>
+          </li>
+          <li class="data-row">
+            <span class="data-k">Qualifying wallets</span>
+            <span id="today-wallets" class="data-v"></span>
+          </li>
+          <li class="data-row">
+            <span class="data-k">Claimed</span>
+            <span id="today-claimed" class="data-v"></span>
+          </li>
+        </ul>
+      </div>
+
+      <section class="panel stack">
+        <span class="panel-cap">Your share</span>
+        <span class="corner-brackets" aria-hidden="true">
+          <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+          <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+        </span>
+        <p id="earn-auth-note" class="muted">Connect your wallet to view your eligible balance and claim credit.</p>
+        <div id="earn-account-details" class="stack" hidden>
+          <ul class="data-list">
+            <li class="data-row">
+              <span class="data-k">Address</span>
+              <span id="earn-address" class="data-v"></span>
+            </li>
+            <li class="data-row">
+              <span class="data-k">Tracked balance</span>
+              <span id="earn-balance" class="data-v"></span>
+            </li>
+            <li class="data-row">
+              <span class="data-k">Eligible snapshot balance</span>
+              <span class="data-v"><span id="earn-eligible"></span> (<span id="earn-source-ref"></span>)</span>
+            </li>
+            <li class="data-row">
+              <span class="data-k">Snapshot rank</span>
+              <span id="earn-rank" class="data-v"></span>
+            </li>
+            <li class="data-row">
+              <span class="data-k">Claimable credit</span>
+              <span id="earn-claimable" class="data-v"></span>
+            </li>
+          </ul>
+          <div class="row">
+            <button type="button" id="claim-btn" class="btn btn-primary" disabled>Claim Credit</button>
+            <span id="claim-reason" class="field-hint" hidden></span>
+          </div>
+          <div id="claim-notice" class="notice" hidden></div>
+          <h3>Earned Credit Lots</h3>
+          <ul id="lots-list" class="data-list"></ul>
+        </div>
+      </section>
+
+      <section class="panel stack">
+        <span class="panel-cap">Claim history (last 30 days)</span>
+        <span class="corner-brackets" aria-hidden="true">
+          <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+          <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+        </span>
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>Day</th>
+                <th class="num">Block</th>
+                <th class="num">Pool</th>
+                <th class="num">Claimed</th>
+                <th class="num">Wallets</th>
+              </tr>
+            </thead>
+            <tbody id="history-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel stack">
+        <span class="panel-cap">Leaderboard</span>
+        <span class="corner-brackets" aria-hidden="true">
+          <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+          <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+        </span>
+        <p id="leaderboard-meta" class="small muted"></p>
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th>Wallet</th>
+                <th class="num">Eligible Balance</th>
+                <th class="num">Share</th>
+              </tr>
+            </thead>
+            <tbody id="leaderboard-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong class="mono">STACKIO · 2026</strong>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/account">Account</a>
+        <a href="/keys">API Keys</a>
+        <a href="/check">Is It Official?</a>
+        <a href="/disclosures">Disclosures</a>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a class="footer-social" href="https://x.com/Stackio_win" target="_blank" rel="noopener noreferrer" aria-label="Stackio on X" title="Stackio on X (@Stackio_win)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="wallet-modal" class="modal" aria-labelledby="wallet-modal-title">
+    <h2 id="wallet-modal-title">Connect Wallet</h2>
+    <p class="small muted">Choose an installed EVM wallet to sign in without gas.</p>
+    <div class="wallet-list" data-wallet-picker></div>
+    <button type="button" class="btn btn-secondary" data-modal-close>Close</button>
+  </dialog>
+
+  <script type="module" src="/js/ui.js"></script>
+  <script type="module" src="/js/wallet.js"></script>
+  <script type="module" src="/js/earn.js"></script>
+</body>
+</html>

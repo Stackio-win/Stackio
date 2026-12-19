@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Documentation — Stackio</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-page="docs">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <canvas id="dot-field" class="dot-field" aria-hidden="true"></canvas>
+  <div class="col-guides" aria-hidden="true">
+    <span class="col-guide col-guide-1"></span>
+    <span class="col-guide col-guide-3"></span>
+  </div>
+
+  <div class="announce-bar" role="region" aria-label="Announcement">
+    <span>Stackio runs at upstream cost. No markup.</span>
+    <button type="button" class="announce-close" data-announce-close aria-label="Dismiss announcement">×</button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="/">
+        <img src="/brand/mark.svg" alt="" width="32" height="32">
+        <span>STACKIO</span>
+      </a>
+      <button type="button" class="btn btn-secondary nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="/chat">Chat</a>
+        <a href="/models">Models</a>
+        <a href="/buy">Buy Hours</a>
+        <a href="/market">Market</a>
+        <a href="/hours">My Hours</a>
+        <a href="/earn">Earn</a>
+        <a href="/token">Token</a>
+        <a href="/docs" aria-current="page">Docs</a>
+        <div class="nav-actions">
+          <a class="header-social" href="https://x.com/Stackio_win" target="_blank" rel="noopener noreferrer" aria-label="Stackio on X" title="Stackio on X (@Stackio_win)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <a href="/account" class="btn btn-quiet mono" data-session-address hidden></a>
+          <button type="button" class="btn btn-primary" data-connect-open>Connect Wallet</button>
+          <button type="button" class="btn btn-secondary" data-logout hidden>Disconnect</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="inner-main stack">
+    <header class="page-head rv">
+      <p class="page-eyebrow">DEVELOPER GUIDE</p>
+      <h1>Documentation</h1>
+      <p class="page-desc">API authentication, chat completions, error payloads, rate limits, and Hold-to-Earn rules.</p>
+    </header>
+
+    <details class="docs-toc-details">
+      <summary>Contents</summary>
+      <ul id="docs-toc-mobile-list"></ul>
+    </details>
+
+    <div class="docs-grid">
+      <article class="reading-wrap">
+        <section aria-labelledby="quickstart">
+          <h2 id="quickstart">Quickstart</h2>
+          <p>Connect an EVM wallet on Stackio, top up with USDG, create an API key in your account, and call the API host.</p>
+          <div class="code-wrap">
+            <div class="code-copy-bar">
+              <span class="mono small muted">bash</span>
+              <button type="button" class="btn btn-ghost" data-copy-target="doc-quickstart">Copy</button>
+            </div>
+            <pre id="doc-quickstart" class="code-block">curl https://api.stackio.&lt;tld&gt;/v1/chat/completions \
+  -H "Authorization: Bearer sk_stackio_..." \
+  -H "Content-Type: application/json" \
+  -d '{"model":"openai/gpt-4o-mini","messages":[{"role":"user","content":"Summarize Rollups in two sentences."}]}'</pre>
+          </div>
+        </section>
+
+        <section aria-labelledby="authentication">
+          <h2 id="authentication">Authentication</h2>
+          <p>API requests to <code class="mono">api.stackio.&lt;tld&gt;/v1/*</code> authenticate exclusively with a Bearer API key. Cookie sessions and CSRF tokens are never accepted on the API host.</p>
+          <div class="code-wrap">
+            <div class="code-copy-bar">
+              <span class="mono small muted">http header</span>
+              <button type="button" class="btn btn-ghost" data-copy-target="doc-auth">Copy</button>
+            </div>
+            <pre id="doc-auth" class="code-block">Authorization: Bearer sk_stackio_...</pre>
+          </div>
+        </section>
+
+        <section aria-labelledby="chat-endpoint">
+          <h2 id="chat-endpoint">Chat Endpoint</h2>
+          <p>Send <code class="mono">POST /v1/chat/completions</code> with <code class="mono">model</code>, <code class="mono">messages</code>, and optional <code class="mono">max_tokens</code>. A credit hold is opened before upstream execution and settled at the actual token count when the stream ends.</p>
+          <div class="code-wrap">
+            <div class="code-copy-bar">
+              <span class="mono small muted">json</span>
+              <button type="button" class="btn btn-ghost" data-copy-target="doc-chat">Copy</button>
+            </div>
+            <pre id="doc-chat" class="code-block">{
+  "model": "openai/gpt-4o-mini",
+  "messages": [
+    { "role": "system", "content": "Answer concisely." },
+    { "role": "user", "content": "What is 2 + 2?" }
+  ],
+  "max_tokens": 256
+}</pre>
+          </div>
+        </section>
+
+        <section aria-labelledby="errors">
+          <h2 id="errors">Errors</h2>
+          <p>Failures return JSON with an <code class="mono">error</code> message and, on input validation failures, the offending <code class="mono">field</code>. Server errors include an opaque <code class="mono">requestId</code>.</p>
+          <div class="code-wrap">
+            <div class="code-copy-bar">
+              <span class="mono small muted">json</span>
+              <button type="button" class="btn btn-ghost" data-copy-target="doc-err">Copy</button>
+            </div>
+            <pre id="doc-err" class="code-block">{
+  "error": "amount_usd must be between 1 and 500",
+  "field": "amount_usd"
+}</pre>
+          </div>
+        </section>
+
+        <section aria-labelledby="rate-limits">
+          <h2 id="rate-limits">Rate Limits</h2>
+          <ul>
+            <li><code class="mono">POST /api/nonce</code>, <code class="mono">POST /api/auth</code>, <code class="mono">POST /api/topup/quote</code>, <code class="mono">POST /api/earn/claim</code>: 10 requests / minute.</li>
+            <li>Chat requests: 30 requests / minute per session or guest.</li>
+            <li>Read endpoints (<code class="mono">GET</code> / <code class="mono">HEAD</code>): 120 requests / minute.</li>
+            <li>Other state-changing endpoints: 60 requests / minute.</li>
+            <li>Exceeding any limit returns HTTP <code class="mono">429</code> with <code class="mono">Retry-After</code> in seconds.</li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="earn-rules">
+          <h2 id="earn-rules">Earn Rules</h2>
+          <ul>
+            <li>Daily snapshots run at 00:00 UTC.</li>
+            <li>Each wallet's counted balance is <code class="mono">LEAST(today_balance, yesterday_balance)</code> across the last two daily snapshots.</li>
+            <li>Smart contracts and the excluded liquidity pool never receive shares.</li>
+            <li>Minimum holding is configured in <code class="mono">EARN_MIN_TOKENS</code> (1000).</li>
+            <li>What a holder is owed: a proportional share of the daily pool (<code class="mono">EARN_REVENUE_SHARE</code> of daily revenue plus <code class="mono">EARN_FEE_SHARE</code> of creator trading fees plus prior-day unclaimed rollover), rounded down to whole micro-USDG units: <code class="mono">floor(pool * eligible / total_eligible)</code>.</li>
+            <li>Claims settle in Postgres as compute credit (<code class="mono">earn_lots</code> and <code class="mono">ledger</code>), never as on-chain token payouts. Claimed credit expires after <code class="mono">EARN_EXPIRY_DAYS</code> (30) and spends before purchased credit.</li>
+            <li>Unclaimed shares roll over into the next day's pool.</li>
+            <li>If the Stackio service stops: <code class="mono">$STACKIO</code> tokens remain untouched in your wallet, while unclaimed shares and unspent compute credit held in Postgres become unclaimable and unredeemable because there is no on-chain claim contract.</li>
+          </ul>
+        </section>
+      </article>
+
+      <aside class="docs-toc docs-toc-desktop" aria-label="On this page">
+        <p class="page-eyebrow">Contents</p>
+        <ul id="docs-toc-list"></ul>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong class="mono">STACKIO · 2026</strong>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/account">Account</a>
+        <a href="/keys">API Keys</a>
+        <a href="/check">Is It Official?</a>
+        <a href="/disclosures">Disclosures</a>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a class="footer-social" href="https://x.com/Stackio_win" target="_blank" rel="noopener noreferrer" aria-label="Stackio on X" title="Stackio on X (@Stackio_win)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="wallet-modal" class="modal" aria-labelledby="wallet-modal-title">
+    <h2 id="wallet-modal-title">Connect Wallet</h2>
+    <p class="small muted">Choose an installed EVM wallet to sign in without gas.</p>
+    <div class="wallet-list" data-wallet-picker></div>
+    <button type="button" class="btn btn-secondary" data-modal-close>Close</button>
+  </dialog>
+
+  <script type="module" src="/js/ui.js"></script>
+  <script type="module" src="/js/wallet.js"></script>
+</body>
+</html>

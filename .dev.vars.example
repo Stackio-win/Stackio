@@ -1,0 +1,10 @@
+# Postgres connection string used by the migration script
+DATABASE_URL=
+# HMAC secret used to sign CSRF tokens
+SESSION_SECRET=
+# Private key for submitting top-up authorizations on chain
+OPERATOR_KEY=
+# API key for the upstream model provider
+MODEL_API_KEY=
+# Optional Alchemy API key tried first for chain reads
+ALCHEMY_KEY=

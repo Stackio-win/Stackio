@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Hours — Stackio</title>
+  <meta name="description" content="View your GPU hour lots, locked hourly rates, current market values, open listings, and expired swap-backs on Stackio.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-page="hours">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <canvas id="dot-field" class="dot-field" aria-hidden="true"></canvas>
+  <div class="col-guides" aria-hidden="true">
+    <span class="col-guide col-guide-1"></span>
+    <span class="col-guide col-guide-3"></span>
+  </div>
+
+  <div class="announce-bar" role="region" aria-label="Announcement">
+    <span>Stackio runs at upstream cost. No markup.</span>
+    <button type="button" class="announce-close" data-announce-close aria-label="Dismiss announcement">×</button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="/">
+        <img src="/brand/mark.svg" alt="" width="32" height="32">
+        <span>STACKIO</span>
+      </a>
+      <button type="button" class="btn btn-secondary nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="/chat">Chat</a>
+        <a href="/models">Models</a>
+        <a href="/buy">Buy Hours</a>
+        <a href="/market">Market</a>
+        <a href="/hours" aria-current="page">My Hours</a>
+        <a href="/earn">Earn</a>
+        <a href="/token">Token</a>
+        <a href="/docs">Docs</a>
+        <div class="nav-actions">
+          <a class="header-social" href="https://x.com/Stackio_win" target="_blank" rel="noopener noreferrer" aria-label="Stackio on X" title="Stackio on X (@Stackio_win)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <a href="/account" class="btn btn-quiet mono" data-session-address hidden></a>
+          <button type="button" class="btn btn-primary" data-connect-open>Connect Wallet</button>
+          <button type="button" class="btn btn-secondary" data-logout hidden>Disconnect</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="inner-main stack">
+    <header class="page-head rv">
+      <p class="page-eyebrow">HOLDINGS</p>
+      <h1>My GPU Hours</h1>
+      <p class="page-desc">Every GPU hour lot you hold, what rate you locked it at, and today's market price.</p>
+    </header>
+
+    <div id="hours-state"></div>
+
+    <div id="hours-body" class="stack" hidden>
+      <section class="grid grid-3" aria-label="Summary">
+        <div class="panel">
+          <span class="panel-cap">Available</span>
+          <span class="corner-brackets" aria-hidden="true">
+            <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+            <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+          </span>
+          <div id="sum-hours" class="gpu-total-val">unavailable</div>
+          <p id="sum-listed" class="small muted mono" style="margin: 4px 0 0;">unavailable</p>
+        </div>
+
+        <div class="panel">
+          <span class="panel-cap">Value today</span>
+          <span class="corner-brackets" aria-hidden="true">
+            <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+            <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+          </span>
+          <div id="sum-value" class="gpu-total-val">unavailable</div>
+          <p class="small muted" style="margin: 4px 0 0;">At current market median</p>
+        </div>
+
+        <div class="panel">
+          <span class="panel-cap">Lots held</span>
+          <span class="corner-brackets" aria-hidden="true">
+            <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+            <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+          </span>
+          <div id="sum-lots" class="gpu-total-val">unavailable</div>
+          <div class="row" style="margin-top: var(--sp-2);">
+            <a class="btn btn-ghost" href="/buy">Buy hours</a>
+            <a class="btn btn-ghost" href="/market">Trade on Market</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel stack" aria-label="Your GPU hour lots">
+        <span class="panel-cap">Lots</span>
+        <span class="corner-brackets" aria-hidden="true">
+          <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+          <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+        </span>
+
+        <div id="hours-holdings"></div>
+        <div id="hours-msg" class="small" aria-live="polite"></div>
+        <p class="small muted">
+          "Today" is the current market price per GPU-hour. Lots whose locked price is below today's market are in profit.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong class="mono">STACKIO · 2026</strong>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/account">Account</a>
+        <a href="/keys">API Keys</a>
+        <a href="/check">Is It Official?</a>
+        <a href="/disclosures">Disclosures</a>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a class="footer-social" href="https://x.com/Stackio_win" target="_blank" rel="noopener noreferrer" aria-label="Stackio on X" title="Stackio on X (@Stackio_win)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="wallet-modal" class="modal" aria-labelledby="wallet-modal-title">
+    <h2 id="wallet-modal-title">Connect Wallet</h2>
+    <p class="small muted">Choose an installed EVM wallet to sign in without gas.</p>
+    <div class="wallet-list" data-wallet-picker></div>
+    <button type="button" class="btn btn-secondary" data-modal-close>Close</button>
+  </dialog>
+
+  <script type="module" src="/js/ui.js"></script>
+  <script type="module" src="/js/wallet.js"></script>
+  <script type="module" src="/js/hours.js"></script>
+</body>
+</html>

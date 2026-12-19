@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Disclosures — Stackio</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-page="disclosures">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <canvas id="dot-field" class="dot-field" aria-hidden="true"></canvas>
+  <div class="col-guides" aria-hidden="true">
+    <span class="col-guide col-guide-1"></span>
+    <span class="col-guide col-guide-3"></span>
+  </div>
+
+  <div class="announce-bar" role="region" aria-label="Announcement">
+    <span>Stackio runs at upstream cost. No markup.</span>
+    <button type="button" class="announce-close" data-announce-close aria-label="Dismiss announcement">×</button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="/">
+        <img src="/brand/mark.svg" alt="" width="32" height="32">
+        <span>STACKIO</span>
+      </a>
+      <button type="button" class="btn btn-secondary nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="/chat">Chat</a>
+        <a href="/models">Models</a>
+        <a href="/buy">Buy Hours</a>
+        <a href="/market">Market</a>
+        <a href="/hours">My Hours</a>
+        <a href="/earn">Earn</a>
+        <a href="/token">Token</a>
+        <a href="/docs">Docs</a>
+        <div class="nav-actions">
+          <a class="header-social" href="https://x.com/Stackio_win" target="_blank" rel="noopener noreferrer" aria-label="Stackio on X" title="Stackio on X (@Stackio_win)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <a href="/account" class="btn btn-quiet mono" data-session-address hidden></a>
+          <button type="button" class="btn btn-primary" data-connect-open>Connect Wallet</button>
+          <button type="button" class="btn btn-secondary" data-logout hidden>Disconnect</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="inner-main stack">
+    <header class="page-head rv">
+      <p class="page-eyebrow">LEGAL &amp; OPERATIONS</p>
+      <h1>Disclosures</h1>
+      <p class="page-desc">How billing works, fee position, operator key bounds, offline handling, and telemetry honesty.</p>
+    </header>
+
+    <article class="reading-wrap">
+      <h2>How Billing Works</h2>
+      <p>All credit and token pricing is stored as exact integers in micro-USDG (1 USDG = 1,000,000 units). Before a reply starts, Stackio places a temporary hold for the maximum possible cost of the prompt plus <code class="mono">max_tokens</code>. When the reply finishes, Stackio settles at the exact token counts reported by the upstream provider and releases the unspent difference back to your balance. Earned credit lots nearest expiry are spent before purchased credit.</p>
+
+      <h2>Fee Position</h2>
+      <p>When <code class="mono">MARKUP</code> is configured to <code class="mono">0</code>, model prices match the upstream provider cost with zero added platform fee. Any non-zero markup configured in the deployment is reflected directly on the pricing readout and model catalogue.</p>
+
+      <h2>What the Operator Key Can and Cannot Do</h2>
+      <p>The operator key holds only enough ETH to pay transaction gas on Robinhood Chain. It can submit signed EIP-3009 <code class="mono">transferWithAuthorization</code> messages that a user explicitly signed for the published treasury address. It cannot move user funds without a user's signature, cannot access user wallets, and never holds custody of user tokens.</p>
+
+      <h2>When the Engine Is Offline</h2>
+      <p>If an upstream model provider or chain RPC is unreachable, new paid requests fail closed without deducting credit, open holds that never receive usage after three sweep attempts over ten minutes settle at tokens actually delivered or release back in full, and unconfirmed top-up submissions older than one hour move to manual review rather than being dropped.</p>
+
+      <h2>Unavailable Readings</h2>
+      <p>Any reading that could not be taken from the database or the chain shows as "unavailable" and never as zero.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong class="mono">STACKIO · 2026</strong>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/account">Account</a>
+        <a href="/keys">API Keys</a>
+        <a href="/check">Is It Official?</a>
+        <a href="/disclosures" aria-current="page">Disclosures</a>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a class="footer-social" href="https://x.com/Stackio_win" target="_blank" rel="noopener noreferrer" aria-label="Stackio on X" title="Stackio on X (@Stackio_win)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="wallet-modal" class="modal" aria-labelledby="wallet-modal-title">
+    <h2 id="wallet-modal-title">Connect Wallet</h2>
+    <p class="small muted">Choose an installed EVM wallet to sign in without gas.</p>
+    <div class="wallet-list" data-wallet-picker></div>
+    <button type="button" class="btn btn-secondary" data-modal-close>Close</button>
+  </dialog>
+
+  <script type="module" src="/js/ui.js"></script>
+  <script type="module" src="/js/wallet.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+{
+	"name": "stackio",
+	"dev": {
+		"host": "stackio.win"
+	},
+	"main": "src/index.js",
+	"compatibility_date": "2026-12-01",
+	"compatibility_flags": [
+		"nodejs_compat"
+	],
+	"workers_dev": false,
+	"preview_urls": false,
+	"routes": [
+		{
+			"pattern": "stackio.win",
+			"custom_domain": true
+		},
+		{
+			"pattern": "www.stackio.win",
+			"custom_domain": true
+		},
+		{
+			"pattern": "api.stackio.win",
+			"custom_domain": true
+		},
+		{
+			"pattern": "docs.stackio.win",
+			"custom_domain": true
+		}
+	],
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS",
+		"run_worker_first": true
+	},
+	"hyperdrive": [
+		{
+			"binding": "DB",
+			"id": "9a7e09d07c5140deb85e2ea25609723f"
+		},
+		{
+			"binding": "HYPERDRIVE",
+			"id": "9a7e09d07c5140deb85e2ea25609723f"
+		}
+	],
+	"vars": {
+		"ROOT_HOST": "stackio.win",
+		"API_HOST": "api.stackio.win",
+		"DOCS_HOST": "docs.stackio.win",
+		"FREE_CREDIT_WALLETS": "100",
+		"FREE_CREDIT_USD": "1",
+		"GUEST_MESSAGES": "10",
+		"GUEST_IP_DAILY": "40",
+		"MARKUP": "0",
+		"TOPUP_MIN_USD": "1",
+		"TOPUP_MAX_USD": "500",
+		"TOKEN_SYMBOL": "STACKIO",
+		"TOKEN_ADDRESS": "<token-address>",
+		"TOKEN_START_BLOCK": "<block>",
+		"TOKEN_EXCLUDE": "<pool-address>",
+		"TREASURY_ADDRESS": "0xf7674b8997D45E483400A0c725d6FF75CCaA45Ca",
+		"USDG_ADDRESS": "0x5fc5360D0400a0Fd4f2af552ADD042D716F1d168",
+		"CHAIN_ID": "4663",
+		"PRIMARY_RPC": "https://rpc.mainnet.chain.robinhood.com/",
+		"BACKUP_RPC": "",
+		"EARN_MIN_TOKENS": "1000",
+		"EARN_REVENUE_SHARE": "0.5",
+		"EARN_FEE_SHARE": "0.1",
+		"EARN_EXPIRY_DAYS": "30",
+		"CATALOGUE_REFRESH_MINUTES": "30",
+		"GPU_MARKUP_BPS": "500",
+		"GPU_EXPIRY_FEE_BPS": "500",
+		"GPU_MARKET_FEE_BPS": "0",
+		"GPU_SERIES_CAP_HOURS": "500",
+		"GPU_PRICE_REFRESH_MINUTES": "30",
+		"GPU_PRICE_MAX_AGE_MINUTES": "720",
+		"GPU_MARKET_PAUSED": "false",
+		"LAUNCH_MODE": "live"
+	},
+	"triggers": {
+		"crons": [
+			"*/5 * * * *"
+		]
+	}
+}

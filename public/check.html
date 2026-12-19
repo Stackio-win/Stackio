@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Is It Official? — Stackio</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-page="check">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="col-guides" aria-hidden="true">
+    <span class="col-guide col-guide-1"></span>
+    <span class="col-guide col-guide-3"></span>
+  </div>
+
+  <div class="announce-bar" role="region" aria-label="Announcement">
+    <span>Stackio runs at upstream cost. No markup.</span>
+    <button type="button" class="announce-close" data-announce-close aria-label="Dismiss announcement">×</button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="/">
+        <img src="/brand/mark.svg" alt="" width="32" height="32">
+        <span>STACKIO</span>
+      </a>
+      <button type="button" class="btn btn-secondary nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="/chat">Chat</a>
+        <a href="/models">Models</a>
+        <a href="/buy">Buy Hours</a>
+        <a href="/market">Market</a>
+        <a href="/hours">My Hours</a>
+        <a href="/earn">Earn</a>
+        <a href="/token">Token</a>
+        <a href="/docs">Docs</a>
+        <div class="nav-actions">
+          <a class="header-social" href="https://x.com/Stackio_win" target="_blank" rel="noopener noreferrer" aria-label="Stackio on X" title="Stackio on X (@Stackio_win)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <a href="/account" class="btn btn-quiet mono" data-session-address hidden></a>
+          <button type="button" class="btn btn-primary" data-connect-open>Connect Wallet</button>
+          <button type="button" class="btn btn-secondary" data-logout hidden>Disconnect</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="inner-main stack">
+    <header class="page-head rv">
+      <p class="page-eyebrow">SECURITY CHECK</p>
+      <h1>Is It Official?</h1>
+      <p class="page-desc">Verify whether a contract address, domain, link, or handle belongs to Stackio.</p>
+    </header>
+
+    <section class="panel stack rv">
+      <span class="panel-cap">Inspect target</span>
+      <span class="corner-brackets" aria-hidden="true">
+        <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+        <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+      </span>
+      <form id="check-form" class="row">
+        <div style="flex:1 1 280px;">
+          <label for="check-query" class="field-label">Address, link, domain, or handle</label>
+          <input id="check-query" name="query" class="field" type="text" maxlength="256" required placeholder="0x..., https://..., or @handle">
+        </div>
+        <button type="submit" id="check-btn" class="btn btn-primary" style="margin-top:18px;">Verify</button>
+      </form>
+    </section>
+
+    <section id="check-result" class="panel stack" hidden>
+      <span class="panel-cap">Verification result</span>
+      <span class="corner-brackets" aria-hidden="true">
+        <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+        <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+      </span>
+      <p id="check-query-echo" class="check-domain-display"></p>
+      <div class="row">
+        <span id="check-verdict" class="badge badge-lg"></span>
+        <strong id="check-label"></strong>
+      </div>
+      <ul class="data-list">
+        <li id="check-meta-row" class="data-row" hidden>
+          <span class="data-k">On-chain ERC-20 metadata</span>
+          <span id="check-token-meta" class="data-v" hidden></span>
+        </li>
+        <li id="check-explorer-row" class="data-row" hidden>
+          <span class="data-k">Explorer</span>
+          <a id="check-explorer" class="data-v" target="_blank" rel="noopener noreferrer">View on Blockscout</a>
+        </li>
+      </ul>
+      <ul id="check-warnings" class="data-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong class="mono">STACKIO · 2026</strong>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/account">Account</a>
+        <a href="/keys">API Keys</a>
+        <a href="/check" aria-current="page">Is It Official?</a>
+        <a href="/disclosures">Disclosures</a>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a class="footer-social" href="https://x.com/Stackio_win" target="_blank" rel="noopener noreferrer" aria-label="Stackio on X" title="Stackio on X (@Stackio_win)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="wallet-modal" class="modal" aria-labelledby="wallet-modal-title">
+    <h2 id="wallet-modal-title">Connect Wallet</h2>
+    <p class="small muted">Choose an installed EVM wallet to sign in without gas.</p>
+    <div class="wallet-list" data-wallet-picker></div>
+    <button type="button" class="btn btn-secondary" data-modal-close>Close</button>
+  </dialog>
+
+  <script type="module" src="/js/ui.js"></script>
+  <script type="module" src="/js/wallet.js"></script>
+  <script type="module" src="/js/check.js"></script>
+</body>
+</html>

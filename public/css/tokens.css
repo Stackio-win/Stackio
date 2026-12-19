@@ -1,0 +1,136 @@
+@font-face {
+  font-family: "Stackio Display";
+  src: url("/fonts/display-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Stackio UI";
+  src: url("/fonts/ui-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Stackio UI";
+  src: url("/fonts/ui-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Stackio UI";
+  src: url("/fonts/ui-600.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Stackio Mono";
+  src: url("/fonts/mono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Stackio Mono";
+  src: url("/fonts/mono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --forest: #144838;
+  --forest-deep: #0E3228;
+  --forest-soft: #1E6049;
+  --cream: #FAF6EC;
+  --cream-warm: #F2EBDA;
+  --ink: #101A16;
+  --muted: #5C6B64;
+  --line: #DCD4C2;
+  --accent: #C8A24A;
+  --danger: #9B3B2E;
+
+  --cream-86: color-mix(in srgb, var(--cream) 86%, transparent);
+  --cream-88: color-mix(in srgb, var(--cream) 88%, transparent);
+  --line-45: color-mix(in srgb, var(--line) 45%, transparent);
+  --ink-40: color-mix(in srgb, var(--ink) 40%, transparent);
+  --ink-14: color-mix(in srgb, var(--ink) 14%, transparent);
+  --ink-10: color-mix(in srgb, var(--ink) 10%, transparent);
+  --ink-06: color-mix(in srgb, var(--ink) 6%, transparent);
+  --accent-18: color-mix(in srgb, var(--accent) 18%, var(--cream));
+  --forest-10: color-mix(in srgb, var(--forest) 10%, var(--cream));
+  --danger-08: color-mix(in srgb, var(--danger) 8%, var(--cream));
+  --forest-deep-55: color-mix(in srgb, var(--forest-deep) 55%, transparent);
+
+  --brand-gradient: conic-gradient(
+    from 200deg,
+    var(--accent),
+    var(--forest-soft) 18%,
+    var(--forest) 34%,
+    var(--forest-deep) 50%,
+    var(--forest) 66%,
+    var(--forest-soft) 82%,
+    var(--accent)
+  );
+
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-7: 32px;
+  --sp-8: 48px;
+  --sp-9: 64px;
+  --sp-10: 96px;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 18px;
+  --r-full: 999px;
+
+  --gutter: 20px;
+  --col: 17%;
+  --col-right: 83%;
+  --section-py: clamp(72px, 9vw, 128px);
+  --max-w: 1160px;
+
+  --font-display: "Stackio Display", system-ui, sans-serif;
+  --font-ui: "Stackio UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "Stackio Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-display: clamp(2.4rem, 6vw, 4.4rem);
+  --text-hero: clamp(42px, 5.25vw, 92px);
+  --text-page-h1: clamp(28px, 3vw, 48px);
+  --text-models-head: clamp(30px, 3.05vw, 54px);
+  --text-step: clamp(20px, 2.3vw, 40px);
+  --text-h1: clamp(1.75rem, 3.8vw, 2.75rem);
+  --text-h2: clamp(1.35rem, 2.6vw, 1.9rem);
+  --text-h3: clamp(1.05rem, 1.6vw, 1.25rem);
+  --text-body: 15px;
+  --text-small: 13px;
+  --text-mono: 13px;
+
+  --lh-display: 1.15;
+  --lh-body: 1.55;
+
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-interact: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-bar: cubic-bezier(0.6, 0, 0.2, 1);
+  --ease-rv: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-carousel: cubic-bezier(0.65, 0, 0.2, 1);
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 36px;
+  }
+}

@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GPU Market — Stackio</title>
+  <meta name="description" content="Buy and sell GPU hour series for USDG credit on Stackio. List unused hours or buy discounted hours from other holders.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-page="market">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <canvas id="dot-field" class="dot-field" aria-hidden="true"></canvas>
+  <div class="col-guides" aria-hidden="true">
+    <span class="col-guide col-guide-1"></span>
+    <span class="col-guide col-guide-3"></span>
+  </div>
+
+  <div class="announce-bar" role="region" aria-label="Announcement">
+    <span>Stackio runs at upstream cost. No markup.</span>
+    <button type="button" class="announce-close" data-announce-close aria-label="Dismiss announcement">×</button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="/">
+        <img src="/brand/mark.svg" alt="" width="32" height="32">
+        <span>STACKIO</span>
+      </a>
+      <button type="button" class="btn btn-secondary nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="/chat">Chat</a>
+        <a href="/models">Models</a>
+        <a href="/buy">Buy Hours</a>
+        <a href="/market" aria-current="page">Market</a>
+        <a href="/hours">My Hours</a>
+        <a href="/earn">Earn</a>
+        <a href="/token">Token</a>
+        <a href="/docs">Docs</a>
+        <div class="nav-actions">
+          <a class="header-social" href="https://x.com/Stackio_win" target="_blank" rel="noopener noreferrer" aria-label="Stackio on X" title="Stackio on X (@Stackio_win)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <a href="/account" class="btn btn-quiet mono" data-session-address hidden></a>
+          <button type="button" class="btn btn-primary" data-connect-open>Connect Wallet</button>
+          <button type="button" class="btn btn-secondary" data-logout hidden>Disconnect</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="inner-main stack">
+    <header class="page-head rv">
+      <p class="page-eyebrow">SECONDARY MARKET</p>
+      <h1>Trade GPU Hours</h1>
+      <p class="page-desc">Sell GPU hours you will not use, or buy hours listed by other holders. Trades settle in Stackio USDG credit.</p>
+    </header>
+
+    <div id="mk-state"></div>
+
+    <div id="mk-live" class="stack" hidden>
+      <div class="grid grid-2">
+        <section class="panel stack" aria-label="List your hours">
+          <span class="panel-cap">List your hours</span>
+          <span class="corner-brackets" aria-hidden="true">
+            <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+            <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+          </span>
+
+          <form id="mk-list-form" class="stack">
+            <div>
+              <label for="mk-series" class="field-label">Hour series</label>
+              <select id="mk-series" name="seriesId" class="field">
+                <option value="">Loading...</option>
+              </select>
+            </div>
+            <div>
+              <label for="mk-hours" class="field-label">Hours to sell</label>
+              <input id="mk-hours" name="hours" class="field" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="e.g. 5">
+            </div>
+            <div>
+              <label for="mk-price" class="field-label">Price per hour (USDG)</label>
+              <input id="mk-price" name="priceUsd" class="field" type="number" min="0.000001" step="0.001" inputmode="decimal" placeholder="e.g. 3.500">
+            </div>
+            <p id="mk-hint" class="small muted">Connect a wallet to see your hours.</p>
+            <div>
+              <button type="submit" id="mk-list" class="btn btn-primary">List hours</button>
+            </div>
+            <div id="mk-list-msg" class="small" aria-live="polite"></div>
+          </form>
+
+          <p class="small muted">
+            Listed hours are reserved from your holdings until someone buys them. Cancel any time to return the remaining hours.
+          </p>
+        </section>
+
+        <section class="panel stack" aria-label="Active listings">
+          <span class="panel-cap">Listings</span>
+          <span class="corner-brackets" aria-hidden="true">
+            <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+            <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+          </span>
+
+          <div class="row" style="justify-content: space-between;">
+            <div class="row">
+              <label for="mk-gpu-filter" class="field-label" style="margin: 0;">GPU</label>
+              <select id="mk-gpu-filter" class="field" style="width: auto; height: 30px;">
+                <option value="">All GPUs</option>
+              </select>
+              <label for="mk-pay-method" class="field-label" style="margin: 0;">Pay</label>
+              <select id="mk-pay-method" class="field" style="width: auto; height: 30px;">
+                <option value="onchain">Wallet USDG (Mainnet tx)</option>
+                <option value="credit">Stackio Credit</option>
+              </select>
+            </div>
+            <label class="row small mono" style="cursor: pointer;">
+              <input type="checkbox" id="mk-onlymine">
+              <span>Only mine</span>
+            </label>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Series</th>
+                  <th class="num">Hours</th>
+                  <th class="num">Price / hr</th>
+                  <th class="num">vs mint</th>
+                  <th>Expires</th>
+                  <th class="num">Buy</th>
+                </tr>
+              </thead>
+              <tbody id="mk-rows">
+                <tr><td colspan="6">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div id="mk-buy-msg" class="small" aria-live="polite"></div>
+          <p id="mk-foot" class="small muted">
+            "vs mint" compares a listing with today's price for new hours of the same series.
+          </p>
+        </section>
+      </div>
+
+      <section id="mk-trades-panel" class="panel stack" hidden aria-label="Your recent market trades">
+        <span class="panel-cap">Your recent trades</span>
+        <span class="corner-brackets" aria-hidden="true">
+          <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+          <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+        </span>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Time</th>
+                <th>Side</th>
+                <th>Series</th>
+                <th class="num">Hours</th>
+                <th class="num">Price / hr</th>
+                <th class="num">Total</th>
+                <th>Settlement</th>
+              </tr>
+            </thead>
+            <tbody id="mk-trades-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="mk-board-panel" class="panel stack" aria-label="GPU market overview">
+        <span class="panel-cap">Market overview &amp; series floors</span>
+        <span class="corner-brackets" aria-hidden="true">
+          <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+          <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+        </span>
+
+        <div class="row" style="justify-content: space-between;">
+          <span id="mk-board-updated" class="mono small muted">unavailable</span>
+          <a class="btn btn-ghost" href="/buy">Mint new hours →</a>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Series / GPU</th>
+                <th>Expiry</th>
+                <th class="num">Market today</th>
+                <th class="num">Mint price</th>
+                <th class="num">Expiry floor</th>
+                <th class="num">Providers</th>
+                <th class="num">Action</th>
+              </tr>
+            </thead>
+            <tbody id="market-table">
+              <tr><td colspan="7">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="small muted" id="mk-board-note">
+          Expiry floor is the most an hour can swap back for at expiry at today's price: market minus the expiry fee, capped at what was paid before markup.
+        </p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong class="mono">STACKIO · 2026</strong>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/account">Account</a>
+        <a href="/keys">API Keys</a>
+        <a href="/check">Is It Official?</a>
+        <a href="/disclosures">Disclosures</a>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a class="footer-social" href="https://x.com/Stackio_win" target="_blank" rel="noopener noreferrer" aria-label="Stackio on X" title="Stackio on X (@Stackio_win)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="wallet-modal" class="modal" aria-labelledby="wallet-modal-title">
+    <h2 id="wallet-modal-title">Connect Wallet</h2>
+    <p class="small muted">Choose an installed EVM wallet to sign in without gas.</p>
+    <div class="wallet-list" data-wallet-picker></div>
+    <button type="button" class="btn btn-secondary" data-modal-close>Close</button>
+  </dialog>
+
+  <script type="module" src="/js/ui.js"></script>
+  <script type="module" src="/js/wallet.js"></script>
+  <script type="module" src="/js/market.js"></script>
+</body>
+</html>

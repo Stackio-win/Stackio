@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stackio — AI Model &amp; GPU Compute Marketplace on Robinhood Chain</title>
+  <meta name="description" content="Pay-per-token AI models and prepaid GPU compute hours on Robinhood Chain, settled in USDG.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/app.css">
+  <link rel="stylesheet" href="/css/home-archive.css">
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <div class="arch-grain" aria-hidden="true"></div>
+  <p class="arch-bg-word arch-bg-left" aria-hidden="true">STACKIO</p>
+  <p class="arch-bg-word arch-bg-right" aria-hidden="true">COMPUTE</p>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="/">
+        <img src="/brand/mark.svg" alt="" width="32" height="32">
+        <span>STACKIO</span>
+      </a>
+      <button type="button" class="btn btn-secondary nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="/chat">Chat</a>
+        <a href="/models">Models</a>
+        <a href="/buy">Buy Hours</a>
+        <a href="/market">Market</a>
+        <a href="/hours">My Hours</a>
+        <a href="/earn">Earn</a>
+        <a href="/token">Token</a>
+        <a href="/docs">Docs</a>
+        <div class="nav-actions">
+          <a class="header-social" href="https://x.com/Stackio_win" target="_blank" rel="noopener noreferrer" aria-label="Stackio on X" title="Stackio on X (@Stackio_win)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <a href="/account" class="btn btn-quiet mono" data-session-address hidden></a>
+          <button type="button" class="btn btn-primary" data-connect-open>Connect Wallet</button>
+          <button type="button" class="btn btn-secondary" data-logout hidden>Disconnect</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <div id="arch-probe" class="arch-probe" aria-hidden="true"></div>
+    <div class="arch-floor" aria-hidden="true"></div>
+
+    <section id="arch-shelf" class="arch-shelf" aria-label="Stackio product archive shelf">
+      <div id="arch-stage" class="arch-stage"></div>
+    </section>
+
+    <button type="button" id="arch-play-ring" class="arch-play-ring" aria-label="Open active Stackio section">
+      <svg viewBox="0 0 12 14" aria-hidden="true">
+        <polygon points="1,1 11,7 1,13" />
+      </svg>
+    </button>
+
+    <button type="button" id="arch-prev" class="arch-arrow arch-arrow-prev" aria-label="Previous Stackio module">
+      <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M6 1L1 6l5 5M1 6h23" /></svg>
+    </button>
+    <button type="button" id="arch-next" class="arch-arrow arch-arrow-next" aria-label="Next Stackio module">
+      <svg viewBox="0 0 24 12" aria-hidden="true"><path d="M18 1l5 5-5 5M23 6H0" /></svg>
+    </button>
+
+    <div class="arch-caption" aria-live="polite">
+      <div id="cap-title" class="arch-mask arch-cap-title"><span>Buy GPU Hours</span></div>
+      <div id="cap-sub" class="arch-mask arch-cap-sub"><span>LOCK HOURLY RATE / 30 · 90 · 180 DAYS</span></div>
+      <div class="arch-cap-rule" aria-hidden="true"></div>
+      <div id="cap-meta" class="arch-mask arch-cap-meta"><span>03 — ROBINHOOD CHAIN · USDG</span></div>
+      <div class="arch-cap-live" aria-label="Live catalogue metrics">
+        <span><span class="stat-label">Models listed</span>: <span id="stat-models-count" class="stat-value">No models synced yet</span></span>
+        <span>Lowest / 1M: <span id="stat-lowest-price" class="stat-value">unavailable</span></span>
+        <span>Free tier: <span id="stat-free-count" class="stat-value">unavailable</span></span>
+        <span>H100 / hr: <b id="stat-h100-price">unavailable</b></span>
+      </div>
+    </div>
+
+    <div id="arch-timeline" class="arch-timeline" role="slider" aria-label="Stackio module index" aria-valuemin="1" aria-valuemax="12" aria-valuenow="3" tabindex="0">
+      <div class="arch-tl-line"></div>
+      <div id="arch-tl-ticks" class="arch-tl-ticks"></div>
+      <div id="arch-tl-dot" class="arch-tl-dot"></div>
+    </div>
+  </main>
+
+  <footer class="arch-footer arch-lbl">
+    <span>© 2026 STACKIO · ROBINHOOD CHAIN</span>
+    <nav class="arch-footer-links" aria-label="Footer">
+      <a href="/account">Account</a>
+      <a href="/keys">API Keys</a>
+      <a href="/topup">Top Up</a>
+      <a href="/check">Verify</a>
+      <a href="/disclosures">Disclosures</a>
+      <a href="/terms">Terms</a>
+      <a href="/privacy">Privacy</a>
+      <a class="footer-social" href="https://x.com/Stackio_win" target="_blank" rel="noopener noreferrer" aria-label="Stackio on X" title="Stackio on X (@Stackio_win)">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+        </svg>
+      </a>
+    </nav>
+  </footer>
+
+  <div id="arch-cursor" class="arch-cursor" aria-hidden="true">
+    <div class="arch-cur-ring"></div>
+    <div class="arch-cur-dot"></div>
+    <div class="arch-cur-label">OPEN<br>STACKIO</div>
+  </div>
+
+  <section id="arch-detail" class="arch-detail" hidden aria-modal="true" role="dialog" aria-labelledby="detail-title">
+    <button type="button" id="detail-close" class="arch-detail-close arch-box arch-lbl">CLOSE / ESC</button>
+    <div class="arch-detail-nav arch-lbl" aria-label="Switch Stackio module">
+      <button type="button" id="detail-prev" class="arch-box arch-lbl" aria-label="Previous module">← PREV</button>
+      <span id="detail-counter">03 / 12</span>
+      <button type="button" id="detail-next" class="arch-box arch-lbl" aria-label="Next module">NEXT →</button>
+    </div>
+    <div class="arch-detail-brand arch-lbl" aria-hidden="true">
+      <span>STACKIO</span>
+      <span class="arch-detail-brand-rule"></span>
+      <span>ROBINHOOD CHAIN</span>
+    </div>
+
+    <div class="arch-detail-left">
+      <div class="arch-detail-line"><span id="detail-sub" class="arch-detail-line-inner arch-lbl arch-detail-sub"></span></div>
+      <div class="arch-detail-line"><h2 id="detail-title" class="arch-detail-line-inner arch-detail-title"></h2></div>
+      <div class="arch-detail-line"><span id="detail-meta" class="arch-detail-line-inner arch-detail-meta"></span></div>
+      <div class="arch-detail-line"><p id="detail-synopsis" class="arch-detail-line-inner arch-detail-synopsis"></p></div>
+      <div class="arch-detail-line">
+        <ul id="detail-facts" class="arch-detail-line-inner arch-detail-facts"></ul>
+      </div>
+      <div class="arch-detail-line"><p id="detail-credit" class="arch-detail-line-inner arch-detail-credit"></p></div>
+      <div class="arch-detail-line">
+        <div class="arch-detail-line-inner arch-detail-actions">
+          <a id="detail-cta" class="arch-detail-cta" href="/chat">OPEN MODULE →</a>
+          <a id="detail-alt-cta" class="btn btn-secondary" href="/models">BROWSE MODELS</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="arch-detail-right">
+      <svg id="detail-poster-svg" class="arch-poster-svg" viewBox="0 0 474 900" role="img" aria-label="Stackio module poster">
+        <defs>
+          <filter id="ink-blot" x="-15%" y="-15%" width="130%" height="130%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="7" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R" yChannelSelector="G" />
+          </filter>
+          <mask id="ink-mask">
+            <rect width="474" height="900" fill="black" />
+            <g filter="url(#ink-blot)">
+              <circle class="ink-circle" cx="150" cy="330" r="0" fill="white" />
+              <circle class="ink-circle" cx="340" cy="600" r="0" fill="white" />
+              <circle class="ink-circle" cx="250" cy="120" r="0" fill="white" />
+              <circle class="ink-circle" cx="90" cy="760" r="0" fill="white" />
+              <circle class="ink-circle" cx="400" cy="250" r="0" fill="white" />
+              <circle class="ink-circle" cx="260" cy="860" r="0" fill="white" />
+              <circle class="ink-circle" cx="230" cy="470" r="0" fill="white" />
+            </g>
+          </mask>
+        </defs>
+        <g id="detail-poster-group" mask="url(#ink-mask)"></g>
+      </svg>
+    </div>
+  </section>
+
+  <dialog id="wallet-modal" class="modal" aria-labelledby="wallet-modal-title">
+    <h2 id="wallet-modal-title">Connect Wallet</h2>
+    <p class="small muted">Choose an installed EVM wallet to sign in without gas.</p>
+    <div class="wallet-list" data-wallet-picker></div>
+    <button type="button" class="btn btn-secondary" data-modal-close>Close</button>
+  </dialog>
+
+  <script type="module" src="/js/ui.js"></script>
+  <script type="module" src="/js/wallet.js"></script>
+  <script type="module" src="/js/home.js"></script>
+</body>
+</html>

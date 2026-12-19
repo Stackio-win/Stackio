@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Model Catalogue — Stackio</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-page="models">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <canvas id="dot-field" class="dot-field" aria-hidden="true"></canvas>
+  <div class="col-guides" aria-hidden="true">
+    <span class="col-guide col-guide-1"></span>
+    <span class="col-guide col-guide-3"></span>
+  </div>
+
+  <div class="announce-bar" role="region" aria-label="Announcement">
+    <span>Stackio runs at upstream cost. No markup.</span>
+    <button type="button" class="announce-close" data-announce-close aria-label="Dismiss announcement">×</button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="/">
+        <img src="/brand/mark.svg" alt="" width="32" height="32">
+        <span>STACKIO</span>
+      </a>
+      <button type="button" class="btn btn-secondary nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="/chat">Chat</a>
+        <a href="/models" aria-current="page">Models</a>
+        <a href="/buy">Buy Hours</a>
+        <a href="/market">Market</a>
+        <a href="/hours">My Hours</a>
+        <a href="/earn">Earn</a>
+        <a href="/token">Token</a>
+        <a href="/docs">Docs</a>
+        <div class="nav-actions">
+          <a class="header-social" href="https://x.com/Stackio_win" target="_blank" rel="noopener noreferrer" aria-label="Stackio on X" title="Stackio on X (@Stackio_win)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <a href="/account" class="btn btn-quiet mono" data-session-address hidden></a>
+          <button type="button" class="btn btn-primary" data-connect-open>Connect Wallet</button>
+          <button type="button" class="btn btn-secondary" data-logout hidden>Disconnect</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="inner-main stack">
+    <header class="page-head rv">
+      <p class="page-eyebrow">MODEL CATALOGUE</p>
+      <h1>Models</h1>
+      <p class="page-desc">General-purpose models priced per million tokens in USDG at upstream cost.</p>
+    </header>
+
+    <section class="panel stack rv" aria-label="Catalogue filters">
+      <span class="panel-cap">Filter &amp; sort</span>
+      <span class="corner-brackets" aria-hidden="true">
+        <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+        <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+      </span>
+
+      <form id="models-filter-form" method="get" action="/models" class="row">
+        <div style="flex:1 1 240px;">
+          <label for="q-search" class="field-label">Search</label>
+          <input id="q-search" name="q" class="field" type="search" maxlength="80" placeholder="Search by model name or provider">
+        </div>
+        <button type="submit" class="btn btn-ghost" style="margin-top:18px;">Apply</button>
+      </form>
+
+      <div class="row-between">
+        <div class="row">
+          <button type="button" id="filter-free" class="badge badge-toggle" aria-pressed="false">Free tier only</button>
+          <button type="button" class="badge badge-toggle" data-family-filter="all" aria-pressed="true">All families</button>
+          <button type="button" class="badge badge-toggle" data-family-filter="open" aria-pressed="false">Open weights</button>
+          <button type="button" class="badge badge-toggle" data-family-filter="frontier" aria-pressed="false">Frontier</button>
+        </div>
+        <span id="models-sort-status" class="mono small muted">SORT: IN_MICRO (ASC)</span>
+      </div>
+    </section>
+
+    <div id="models-state" hidden></div>
+
+    <section id="models-table-panel" class="stack">
+      <div class="table-wrap">
+        <table class="responsive-table">
+          <thead>
+            <tr>
+              <th aria-sort="none"><button type="button" class="sort-btn" data-sort-col="name">Model <span class="sort-arrow mono"></span></button></th>
+              <th class="num" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="context">Context <span class="sort-arrow mono"></span></button></th>
+              <th class="num" aria-sort="ascending"><button type="button" class="sort-btn" data-sort-col="in_micro">In / 1M <span class="sort-arrow mono">↑</span></button></th>
+              <th class="num" aria-sort="none"><button type="button" class="sort-btn" data-sort-col="out_micro">Out / 1M <span class="sort-arrow mono"></span></button></th>
+              <th>Badges</th>
+            </tr>
+          </thead>
+          <tbody id="models-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong class="mono">STACKIO · 2026</strong>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/account">Account</a>
+        <a href="/keys">API Keys</a>
+        <a href="/check">Is It Official?</a>
+        <a href="/disclosures">Disclosures</a>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a class="footer-social" href="https://x.com/Stackio_win" target="_blank" rel="noopener noreferrer" aria-label="Stackio on X" title="Stackio on X (@Stackio_win)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="wallet-modal" class="modal" aria-labelledby="wallet-modal-title">
+    <h2 id="wallet-modal-title">Connect Wallet</h2>
+    <p class="small muted">Choose an installed EVM wallet to sign in without gas.</p>
+    <div class="wallet-list" data-wallet-picker></div>
+    <button type="button" class="btn btn-secondary" data-modal-close>Close</button>
+  </dialog>
+
+  <script type="module" src="/js/ui.js"></script>
+  <script type="module" src="/js/wallet.js"></script>
+  <script type="module" src="/js/models.js"></script>
+</body>
+</html>

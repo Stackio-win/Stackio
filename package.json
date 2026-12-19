@@ -1,0 +1,19 @@
+{
+  "name": "stackio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "npm run hashes && wrangler deploy",
+    "hashes": "node scripts/csp-hashes.mjs",
+    "migrate": "node scripts/migrate.mjs",
+    "refresh-catalogue": "node scripts/refresh-catalogue.mjs",
+    "refresh-gpu": "node scripts/refresh-gpu-prices.mjs"
+  },
+  "devDependencies": { "wrangler": "^4" },
+  "dependencies": {
+    "@resvg/resvg-wasm": "^2.6.2",
+    "viem": "^2.58.13",
+    "postgres": "^3.4.5"
+  }
+}

@@ -1,0 +1,7 @@
+node_modules/
+.dev.vars
+.wrangler/
+.DS_Store
+*.log
+wrangler.jsonc.bak
+promo-video/

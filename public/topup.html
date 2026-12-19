@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Top Up Credit — Stackio</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body data-page="topup">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <canvas id="dot-field" class="dot-field" aria-hidden="true"></canvas>
+  <div class="col-guides" aria-hidden="true">
+    <span class="col-guide col-guide-1"></span>
+    <span class="col-guide col-guide-3"></span>
+  </div>
+
+  <div class="announce-bar" role="region" aria-label="Announcement">
+    <span>Stackio runs at upstream cost. No markup.</span>
+    <button type="button" class="announce-close" data-announce-close aria-label="Dismiss announcement">×</button>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="/">
+        <img src="/brand/mark.svg" alt="" width="32" height="32">
+        <span>STACKIO</span>
+      </a>
+      <button type="button" class="btn btn-secondary nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="site-nav">Menu</button>
+      <nav id="site-nav" class="site-nav" aria-label="Primary">
+        <a href="/chat">Chat</a>
+        <a href="/models">Models</a>
+        <a href="/buy">Buy Hours</a>
+        <a href="/market">Market</a>
+        <a href="/hours">My Hours</a>
+        <a href="/earn">Earn</a>
+        <a href="/token">Token</a>
+        <a href="/docs">Docs</a>
+        <div class="nav-actions">
+          <a class="header-social" href="https://x.com/Stackio_win" target="_blank" rel="noopener noreferrer" aria-label="Stackio on X" title="Stackio on X (@Stackio_win)">
+            <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+          </a>
+          <a href="/account" class="btn btn-quiet mono" data-session-address hidden></a>
+          <button type="button" class="btn btn-primary" data-connect-open hidden>Connect Wallet</button>
+          <button type="button" class="btn btn-secondary" data-logout>Disconnect</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="inner-main">
+    <div class="narrow-panel stack">
+      <header class="page-head rv">
+        <p class="page-eyebrow">USDG SETTLEMENT</p>
+        <h1>Top Up Credit</h1>
+        <p class="page-desc">Sign an EIP-3009 transfer authorization to credit your account on Robinhood Chain.</p>
+      </header>
+
+      <div id="topup-load-state" hidden></div>
+
+      <section class="panel stack rv" aria-labelledby="amount-heading">
+        <span class="panel-cap">Authorization request</span>
+        <span class="corner-brackets" aria-hidden="true">
+          <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+          <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+        </span>
+
+        <ul class="data-list">
+          <li class="data-row">
+            <span class="data-k">Account</span>
+            <span id="account-address" class="data-v">unavailable</span>
+          </li>
+          <li class="data-row">
+            <span class="data-k">Current balance</span>
+            <span id="account-balance" class="data-v">unavailable</span>
+          </li>
+        </ul>
+
+        <div class="row" aria-label="Quick amount picks">
+          <button type="button" class="badge badge-toggle" data-preset="5">$5</button>
+          <button type="button" class="badge badge-toggle" data-preset="10">$10</button>
+          <button type="button" class="badge badge-toggle" data-preset="25">$25</button>
+          <button type="button" class="badge badge-toggle" data-preset="50">$50</button>
+          <button type="button" class="badge badge-toggle" data-preset="100">$100</button>
+        </div>
+
+        <form id="quote-form" class="stack">
+          <div>
+            <label for="amount-usd" class="field-label">Amount (USDG)</label>
+            <input id="amount-usd" name="amount_usd" class="field" type="number" min="1" max="500" step="0.01" value="10" required>
+            <p id="amount-hint" class="field-hint"></p>
+            <p id="amount-error" class="field-error" hidden></p>
+          </div>
+
+          <ul class="data-list" aria-label="Quote summary">
+            <li class="data-row">
+              <span class="data-k">Transfer amount</span>
+              <span id="summary-amount" class="data-v">$10.00 USDG</span>
+            </li>
+            <li class="data-row">
+              <span class="data-k">Credits added</span>
+              <span id="summary-credits" class="data-v">$10.00 USDG</span>
+            </li>
+            <li class="data-row">
+              <span class="data-k">Markup</span>
+              <span class="data-v">None (0% markup)</span>
+            </li>
+            <li class="data-row">
+              <span class="data-k">Gas &amp; relayer fee</span>
+              <span class="data-v">None — Stackio pays gas</span>
+            </li>
+          </ul>
+
+          <div>
+            <button type="submit" id="quote-btn" class="btn btn-primary">Review Authorization</button>
+          </div>
+        </form>
+
+        <div id="error-box" class="state-error" hidden></div>
+
+        <div id="quote-panel" class="panel stack" hidden>
+          <span class="panel-cap">Sign typed data</span>
+          <span class="corner-brackets" aria-hidden="true">
+            <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+            <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+          </span>
+          <p id="plain-summary" class="small"></p>
+          <ul class="data-list">
+            <li class="data-row">
+              <span class="data-k">USDG contract</span>
+              <a id="usdg-link" target="_blank" rel="noopener noreferrer" class="data-v"></a>
+            </li>
+            <li class="data-row">
+              <span class="data-k">Treasury</span>
+              <a id="treasury-link" target="_blank" rel="noopener noreferrer" class="data-v"></a>
+            </li>
+            <li class="data-row">
+              <span class="data-k">Nonce</span>
+              <span id="quote-nonce" class="data-v"></span>
+            </li>
+            <li class="data-row">
+              <span class="data-k">Valid until</span>
+              <span id="quote-expiry" class="data-v"></span>
+            </li>
+          </ul>
+          <div>
+            <button type="button" id="sign-btn" class="btn btn-primary">Sign &amp; Submit</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="status-panel" class="panel stack" hidden>
+        <span class="panel-cap">Settlement state</span>
+        <span class="corner-brackets" aria-hidden="true">
+          <span class="cb cb-tl"></span><span class="cb cb-tr"></span>
+          <span class="cb cb-bl"></span><span class="cb cb-br"></span>
+        </span>
+        <p class="small mono" style="margin:0;">Authorization ID: <span id="topup-id"></span></p>
+        <ol class="steps-list">
+          <li id="step-signed">1. Sign authorisation</li>
+          <li id="step-sent">2. Submit on chain</li>
+          <li id="step-credited">3. Credited</li>
+        </ol>
+        <p id="tx-row" class="small mono" hidden>
+          Transaction: <a id="tx-link" target="_blank" rel="noopener noreferrer"></a>
+        </p>
+        <div id="status-notice" class="notice" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <strong class="mono">STACKIO · 2026</strong>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/account">Account</a>
+        <a href="/keys">API Keys</a>
+        <a href="/check">Is It Official?</a>
+        <a href="/disclosures">Disclosures</a>
+        <a href="/terms">Terms</a>
+        <a href="/privacy">Privacy</a>
+        <a class="footer-social" href="https://x.com/Stackio_win" target="_blank" rel="noopener noreferrer" aria-label="Stackio on X" title="Stackio on X (@Stackio_win)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="wallet-modal" class="modal" aria-labelledby="wallet-modal-title">
+    <h2 id="wallet-modal-title">Connect Wallet</h2>
+    <p class="small muted">Choose an installed EVM wallet to sign in without gas.</p>
+    <div class="wallet-list" data-wallet-picker></div>
+    <button type="button" class="btn btn-secondary" data-modal-close>Close</button>
+  </dialog>
+
+  <script type="module" src="/js/ui.js"></script>
+  <script type="module" src="/js/wallet.js"></script>
+  <script type="module" src="/js/topup.js"></script>
+</body>
+</html>
