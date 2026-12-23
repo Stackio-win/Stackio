@@ -5,7 +5,7 @@ Pay-per-token AI model inference and prepaid GPU compute marketplace on **Robinh
 - **App**: [stackio.win](https://stackio.win)
 - **Public API**: `https://api.stackio.win/v1`
 - **Docs**: [docs.stackio.win](https://docs.stackio.win)
-- **X**: [@Stackio_win](https://x.com/Stackio_win)
+- **X**: [@Stackio_w](https://x.com/Stackio_w)
 
 ---
 

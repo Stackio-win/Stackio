@@ -294,7 +294,7 @@ const MODULES = [
     title: "Official Check",
     sub: "ANTI-PHISHING / VERIFIER",
     meta: "12 — VERIFICATION · STACKIO",
-    cardInfo: "Verify official Stackio domains, USDG contract, treasury & @Stackio_win.",
+    cardInfo: "Verify official Stackio domains, USDG contract, treasury & @Stackio_w.",
     cardMetric: "Anti-phishing chain check",
     href: "/check",
     cta: "VERIFY ADDRESS →",
@@ -307,10 +307,10 @@ const MODULES = [
     facts: [
       ["Checks", "Contracts · Domains · Handles"],
       ["Look-alike scan", "Edit distance & homoglyphs"],
-      ["Official X", "https://x.com/Stackio_win"],
+      ["Official X", "https://x.com/Stackio_w"],
       ["Chain lookup", "Reads symbol & name live on-chain"]
     ],
-    credit: "Verify official @Stackio_win links and USDG contracts before signing."
+    credit: "Verify official @Stackio_w links and USDG contracts before signing."
   }
 ];
 
